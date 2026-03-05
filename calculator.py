@@ -30,15 +30,22 @@ def power(a, b):
     return a ** b
 
 
+def modulo(a, b):
+    """Return the remainder when a is divided by b."""
+    if b == 0:
+        raise ValueError("Cannot divide by zero!")
+    return a % b
+
+
 
 def main():
     """Main function to run the calculator."""
     print("Welcome to the Simple Calculator!")
-    print("Operations: +, -, *, /, ^")
+    print("Operations: +, -, *, /, ^, %")
     
     try:
         num1 = float(input("Enter first number: "))
-        operator = input("Enter operator (+, -, *, /, ^): ")
+        operator = input("Enter operator (+, -, *, /, ^, %): ")
         num2 = float(input("Enter second number: "))
         
         if operator == "+":
@@ -51,6 +58,8 @@ def main():
             result = divide(num1, num2)
         elif operator == "^":
             result = power(num1, num2)
+        elif operator == "%":
+            result = modulo(num1, num2)
         else:
             print("Invalid operator!")
             return
